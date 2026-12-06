@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/apache/thrift.git
-  revision: 12a0666732ca3b8ac1b253123d067dfef44b6641
+  revision: 3e96554652ad9285edc17a674b4696c525cf6981
   branch: master
   glob: lib/rb/*.gemspec
   specs:
