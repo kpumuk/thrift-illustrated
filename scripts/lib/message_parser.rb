@@ -62,7 +62,9 @@ module ThriftIllustrated
       end
 
       def read(size)
-        raise EOFError, "Not enough bytes remain in buffer" if @position + size > @buffer.bytesize
+        if @position + size > @buffer.bytesize
+          raise Thrift::TransportException.new(Thrift::TransportException::END_OF_FILE, "Not enough bytes remain in buffer")
+        end
 
         chunk = @buffer.byteslice(@position, size)
         @position += size
@@ -505,7 +507,7 @@ module ThriftIllustrated
           span: nil
         )
         payload_end = reader.position
-      rescue EOFError => e
+      rescue Thrift::TransportException => e
         parse_errors << parse_error(
           code: "E_PROTOCOL_DECODE",
           message: e.message,

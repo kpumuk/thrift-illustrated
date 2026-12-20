@@ -81,6 +81,17 @@ class MessageParserTest < Minitest::Test
     assert_equal "E_FRAME_TRUNCATED", parse_errors.first.fetch(:code)
   end
 
+  def test_reports_incomplete_json_unicode_escape
+    raw = '[1,"ping",1,0,{"1":{"str":"\\u00'
+
+    parser = ThriftIllustrated::MessageParser.new
+    result = parser.parse_bytes(raw_bytes: raw, protocol: "json", transport: "buffered", actor: "client")
+
+    parse_error = result.fetch(:messages).first.fetch(:parse_errors).first
+    assert_equal "E_PROTOCOL_DECODE", parse_error.fetch(:code)
+    assert_equal "Incomplete Unicode escape", parse_error.fetch(:message)
+  end
+
   def test_parses_header_transport_message
     payload = build_message(protocol: "compact", method: "ping", seqid: 11, fields: [])
     raw = wrap_header(payload, protocol_id: Thrift::HeaderSubprotocolID::COMPACT)
