@@ -9,7 +9,7 @@
     "health:browser": "bun scripts/health_check_browser.mjs"
   },
   "dependencies": {
-    "playwright-core": "^1.65.2"
+    "playwright-core": "^1.66.0"
   },
   "devDependencies": {
     "oxlint": "1.96.0"
